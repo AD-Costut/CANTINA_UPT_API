@@ -188,13 +188,13 @@ namespace SSD_POLI_API.Controllers
 
         private void SendEmail(string to, string subject, string body)
         {
-            using var client = new SmtpClient("smtp.gmail.com", 587)
+            using var client = new SmtpClient(_configuration["Smtp:Server"], int.Parse(_configuration["Smtp:Port"] ?? "587"))
             {
-                Credentials = new NetworkCredential("cantinaupt@gmail.com", "jgbuybjhyveaeskq"),
+                Credentials = new NetworkCredential(_configuration["Smtp:Username"], _configuration["Smtp:Password"]),
                 EnableSsl = true
             };
 
-            client.Send("cantinaupt@gmail.com", to, subject, body);
+            client.Send(_configuration["Smtp:From"], to, subject, body);
         }
 
     }
